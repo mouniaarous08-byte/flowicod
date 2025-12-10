@@ -1,0 +1,586 @@
+<index.html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flowi.cod — Web & App Agency</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#05040a;
+      --card:#0b1222;
+      --muted:#9aa3b2;
+      --accent:#ff4ea1;
+      --accent-2:#3b82f6;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial;
+      background:var(--bg);
+      color:#fff;
+      line-height:1.45;
+      overflow-x:hidden;
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+    .reveal {opacity:1; transform:none !important;}
+
+    .hero {
+      min-height:760px;
+      padding:140px 0 80px;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      text-align:center;
+      transform: perspective(900px) translateZ(0);
+    }
+
+    .bg-streak{
+      position:absolute; inset:0; z-index:0;
+      background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.03), transparent 8%),
+                  linear-gradient(120deg, rgba(255,255,255,0.02), rgba(255,255,255,0) 25%);
+      pointer-events:none;
+    }
+    .arcs{
+      position:absolute; left:50%; transform:translateX(-50%); bottom:-120px; z-index:1; width:1200px; height:420px;
+      pointer-events:none;
+    }
+    .arc{
+      position:absolute; left:50%; transform:translateX(-50%); border-radius:50%;
+      box-shadow: 0 0 120px rgba(255,78,161,0.12) inset;
+    }
+    .arc.a1{width:1100px;height:360px;background:rgba(255,78,161,0.14); bottom:-60px; filter:blur(12px)}
+    .arc.a2{width:900px;height:300px;background:rgba(255,78,161,0.08); bottom:-40px; filter:blur(8px)}
+    .arc.a3{width:700px;height:240px;background:rgba(59,130,246,0.06); bottom:-20px; filter:blur(6px)}
+
+    .hero .content{position:relative;z-index:10;max-width:900px}
+    .hero .kicker{letter-spacing:5px;color:var(--muted);font-weight:600;margin-bottom:18px}
+    .hero h1{font-family:'Space Grotesk';font-size:44px;margin:0 0 18px;line-height:1.05}
+    .hero p{color:var(--muted);margin:0 auto 26px;max-width:760px;font-size:16px}
+    .actions{display:flex;gap:14px;justify-content:center;margin-top:6px}
+    .btn{padding:12px 22px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#ff7ab6);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:#fff}
+
+    .dash-grid{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+    .dash-card{
+      min-width:260px;
+      background: rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:16px;border-radius:14px;
+      backdrop-filter: blur(8px); color:#dfe9f7;
+    }
+
+    .trusted{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:34px 0}
+    .logo-pill{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-size:13px}
+
+    .section{padding:64px 0}
+    .section-title{text-align:center;font-family:'Space Grotesk';font-size:28px;margin-bottom:28px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1100px;margin:0 auto}
+    .card{background:rgba(255,255,255,0.02);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .card p{color:var(--muted)}
+
+    footer{padding:40px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+    @media(max-width:900px){
+      .cards{grid-template-columns:1fr}
+      nav a{display:none}
+      .hero h1{font-size:32px}
+    }
+  </style>
+
+ <!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+    (function(){
+        emailjs.init("pRVDkbfOFcoNyjjFW");
+    })();
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const status = document.getElementById("formStatus");
+
+        emailjs.send("service_19w6w3m", "template_4anoyva", {
+            user_name: document.getElementById("user_name").value,
+            user_email: document.getElementById("user_email").value,
+            message: document.getElementById("message").value
+        })
+        .then(() => {
+            status.style.color = "#4ade80";
+            status.textContent = "Message sent successfully!";
+            document.getElementById("contactForm").reset();
+        })
+        .catch((error) => {
+            status.style.color = "#f87171";
+            status.textContent = "Failed to send message. Please try again.";
+            console.error("EmailJS Error:", error);
+        });
+    });
+</script>
+
+</head>
+
+<body>
+<header style="
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15,15,20,0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,78,161,0.15);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  z-index: 1000;
+  transition: 0.3s;
+">
+
+  <div class="logo" style="
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  ">
+    Flowi.cod
+  </div>
+
+  <nav style="display:flex; gap:28px;">
+    <a href="#home" style="color:#dcdcdc;text-decoration:none;font-weight:500;transition:0.3s;">Home</a>
+    <a href="#services" style="color:#dcdcdc;text-decoration:none;font-weight:500;transition:0.3s;">Services</a>
+    <a href="#work" style="color:#dcdcdc;text-decoration:none;font-weight:500;transition:0.3s;">Projects</a>
+    <a href="#contact" style="color:#dcdcdc;text-decoration:none;font-weight:500;transition:0.3s;">Contact</a>
+  </nav>
+
+  <a href="#start" style="
+    padding: 12px 24px;
+    background: #ff4ea1;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(255,78,161,0.3);
+    transition: 0.3s;
+  ">
+    Get Started
+  </a>
+
+</header>
+
+
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+  <section id="home" class="hero reveal">
+    <div class="bg-streak"></div>
+
+    <div class="arcs">
+      <div class="arc a1"></div>
+      <div class="arc a2"></div>
+      <div class="arc a3"></div>
+    </div>
+
+    <div class="container content">
+      <div class="kicker">SIMPLIFY YOUR WORKFLOW</div>
+      <h1>Build smarter digital experiences with <span style="color:var(--accent)">Flowi.cod</span></h1>
+      <p>We create websites, applications, and AI-powered solutions that move your business forward.</p>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="startBtn">Get started</button>
+        <button class="btn btn-ghost" id="featuresBtn">Explore features</button>
+      </div>
+
+      <div class="dash-grid reveal">
+        <div class="dash-card"><h4>AI Automations</h4><div class="amount">+128 optimized flows</div></div>
+        <div class="dash-card"><h4>Web Projects</h4><div class="amount">+85 launched</div></div>
+        <div class="dash-card"><h4>App Development</h4><div class="amount">+34 completed</div></div>
+      </div>
+
+      <div class="trusted reveal">
+        <div class="logo-pill">Trusted Brand</div>
+        <div class="logo-pill">Tech Partner</div>
+        <div class="logo-pill">Startup Hub</div>
+        <div class="logo-pill">AI Powered</div>
+      </div>
+    </div>
+  </section>
+
+ <!-- SERVICES SECTION - FLOWI.DARK -->
+<section id="services" style="
+  padding: 120px 60px;
+  background: #0c0c0f;
+  color: white;
+  position: relative;
+  z-index: 10;
+">
+
+  <div style="text-align: center; margin-bottom: 60px;">
+    <h2 style="font-size: 48px; font-weight: 700; letter-spacing: 2px;">
+      <span style="color:#ffffffcc;">OUR</span> 
+      <span style="color:#ff3ea5;">SERVICES</span>
+    </h2>
+
+    <p style="margin-top:15px; opacity:0.7; font-size:18px;">
+      We take your brand to the next level with high-end digital solutions.
+    </p>
+  </div>
+
+  <div style="
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+  ">
+
+    <div class="service-card">Web Development</div>
+    <div class="service-card">App Development</div>
+    <div class="service-card">AI Automation</div>
+    <div class="service-card">UI/UX Design</div>
+    <div class="service-card">Brand Identity Design</div>
+    <div class="service-card">Digital Strategy</div>
+
+  </div>
+</section>
+
+<!-- SERVICE CARD STYLE -->
+<style>
+  .service-card {
+    padding: 22px 28px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffffcc;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: #ff3ea5;
+    color: #ff3ea5;
+    box-shadow: 0 10px 25px rgba(255,62,165,0.18);
+  }
+</style>
+
+<!-- FLOWI — 5 STEP PROCESS (NEUMORPHIC / DARK + PINK THEME) -->
+<section id="flowi-process" style="background:#0b0b0f;padding:80px 20px;">
+  <div style="max-width:1100px;margin:0 auto;color:#fff;font-family:Inter,system-ui,Arial;">
+    <h2 style="text-align:center;font-size:34px;margin:0 0 8px;font-weight:700;">Learn About The Process</h2>
+    <p style="text-align:center;color:#b8b8bf;margin:0 0 36px;">A simple & clear workflow to build your project with Flowi</p>
+
+    <!-- Cards row -->
+    <div class="fp-row" style="display:grid;grid-template-columns:repeat(5,1fr);gap:22px;align-items:end;">
+      <div class="fp-card">
+        <div class="fp-num">1</div>
+        <h4>Discover & Analyze</h4>
+        <p>We learn your goals, audience and requirements to define the right scope.</p>
+      </div>
+
+      <div class="fp-card">
+        <div class="fp-num">2</div>
+        <h4>Design & Planning</h4>
+        <p>Wireframes, UI concepts and a clear roadmap approved before build.</p>
+      </div>
+
+      <div class="fp-card">
+        <div class="fp-num">3</div>
+        <h4>Development</h4>
+        <p>We implement frontend, backend, apps and AI automations with care.</p>
+      </div>
+
+      <div class="fp-card">
+        <div class="fp-num">4</div>
+        <h4>Testing & Improvement</h4>
+        <p>QA, performance tuning and UX polish until everything feels right.</p>
+      </div>
+
+      <div class="fp-card">
+        <div class="fp-num">5</div>
+        <h4>Launch & Support</h4>
+        <p>Deploy, monitor and continue improving — we stay with you after launch.</p>
+      </div>
+    </div>
+
+    <!-- timeline -->
+    <div class="fp-timeline-wrap" style="position:relative;margin-top:36px;height:60px;">
+      <div class="fp-line"></div>
+      <div class="fp-dots" style="display:flex;justify-content:space-between;position:relative;top:-10px;max-width:100%;margin:0 auto;gap:0 18px;">
+        <button class="fp-dot" data-i="0" aria-label="Step 1"></button>
+        <button class="fp-dot" data-i="1" aria-label="Step 2"></button>
+        <button class="fp-dot" data-i="2" aria-label="Step 3"></button>
+        <button class="fp-dot" data-i="3" aria-label="Step 4"></button>
+        <button class="fp-dot" data-i="4" aria-label="Step 5"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Card style (neumorphic) */
+  #flowi-process .fp-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,78,161,0.06);
+    border-radius:18px;
+    padding:22px;
+    text-align:left;
+    color:#e8e8ee;
+    box-shadow:
+      -8px -8px 20px rgba(255,255,255,0.02) inset,
+      10px 18px 30px rgba(0,0,0,0.7);
+    transition: transform .28s ease, box-shadow .28s ease;
+    min-height:170px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  #flowi-process .fp-card h4{
+    margin:0;
+    font-size:16px;
+    color:#fff;
+    font-weight:700;
+  }
+  #flowi-process .fp-card p{
+    margin:0;color:#b9b9c1;font-size:13.5px;line-height:1.4;
+    flex:1;
+  }
+
+  /* number badge */
+  #flowi-process .fp-num{
+    width:46px;height:46px;border-radius:12px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-weight:800;color:#fff;font-size:16px;
+    background:linear-gradient(135deg,#ff4ea1,#ff79b8);
+    box-shadow:0 8px 30px rgba(255,78,161,0.18);
+    margin-bottom:6px;
+  }
+
+  /* hover */
+  #flowi-process .fp-card:hover{
+    transform: translateY(-8px);
+    box-shadow:
+      -8px -8px 24px rgba(255,255,255,0.02) inset,
+      12px 28px 48px rgba(12,10,15,0.8);
+    border-color: rgba(255,78,161,0.18);
+  }
+
+  /* timeline line */
+  #flowi-process .fp-line{
+    position:absolute;left:10%;right:10%;top:28px;height:4px;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.6) inset;
+  }
+
+  /* dots */
+  #flowi-process .fp-dot{
+    width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.04);cursor:pointer;transition:all .22s ease;
+    box-shadow:0 6px 16px rgba(0,0,0,0.65);
+  }
+  #flowi-process .fp-dot.active{
+    width:22px;height:22px;border-radius:50%;
+    background:linear-gradient(135deg,#ff4ea1,#ff79b8);
+    box-shadow:0 12px 30px rgba(255,78,161,0.32);
+    border:0;
+    transform:translateY(-2px);
+  }
+
+  /* responsive */
+  @media (max-width: 1000px){
+    #flowi-process .fp-row{grid-template-columns:repeat(3,1fr);gap:18px;}
+    #flowi-process .fp-line{left:6%;right:6%;}
+  }
+  @media (max-width:680px){
+    #flowi-process .fp-row{grid-template-columns:repeat(1,1fr);gap:18px;}
+    #flowi-process .fp-line{display:none;}
+    #flowi-process .fp-dots{display:none;}
+    #flowi-process .fp-card{min-height:auto}
+    #flowi-process .fp-num{margin-bottom:10px}
+  }
+</style>
+
+<script>
+  // small JS to toggle active dot and scroll card into view on click
+  (function(){
+    const dots = Array.from(document.querySelectorAll('#flowi-process .fp-dot'));
+    const cards = Array.from(document.querySelectorAll('#flowi-process .fp-card'));
+
+    function setActive(i){
+      dots.forEach(d=>d.classList.remove('active'));
+      cards.forEach(c=>c.style.filter = 'none');
+      if(dots[i]) dots[i].classList.add('active');
+      if(cards[i]) {
+        cards[i].style.filter = 'brightness(1.02)';
+        // optional: scroll card into view on small screens
+        if(window.innerWidth < 700) cards[i].scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    }
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', ()=> setActive(i));
+    });
+
+    // set first active by default
+    setActive(0);
+  })();
+</script>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal" style="
+  background:#0b0b0d;padding:80px 0;color:#fff;">
+  <div class="container" style="display:flex;gap:40px;flex-wrap:wrap;">
+
+    <!-- LEFT INFO -->
+    <div style="flex:1;min-width:300px;">
+      <h2 style="font-size:42px;font-weight:700;margin-bottom:15px;">Contact Us</h2>
+      <p style="color:#ccc;margin-bottom:20px;">We respond quickly.</p>
+
+      <p><strong>Email:</strong> flowicod@gmail.com</p>
+      <p><strong>Location:</strong> Algeria, Algiers</p>
+      <p><strong>Phone:</strong> +213 796 837 288</p>
+    </div>
+    <!-- WHATSAPP BOX -->
+    <div style="flex:1;min-width:300px;background:#111016;padding:30px;border-radius:12px;">
+      <h3 style="font-size:28px;font-weight:700;margin-bottom:15px;">Contact via WhatsApp</h3>
+      <p style="color:#ccc;margin-bottom:20px;">Send us a message instantly on WhatsApp.</p>
+
+      <a href="https://wa.me/213796837288?text=Hello%20I%20want%20to%20know%20more%20about%20your%20services"
+         target="_blank"
+         style="display:block;text-align:center;padding:16px;border-radius:12px;background:#25D366;color:#fff;font-weight:700;font-size:18px;text-decoration:none;">
+        💬 Send WhatsApp Message
+      </a>
+    </div>
+</section>
+
+<!-- SMALL SOCIAL SECTION -->
+<section style="
+  padding: 80px 0;
+  background: #0c0c0f;
+  text-align: center;
+  color: white;
+">
+
+  <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 10px;">
+    <span style="color:#ffffffcc;">Connect with</span> 
+    <span style="color:#ff3ea5;">Flowi</span>
+  </h2>
+
+  <p style="opacity:0.7; font-size:16px; margin-bottom: 30px;">
+    Follow us for updates & projects.
+  </p>
+
+  <div style="display:flex; justify-content:center; gap:20px;">
+
+    <a href="https://instagram.com/flowi.cod" target="_blank" class="mini-social">
+      Instagram
+    </a>
+
+    <a href="https://facebook.com/flowi.cod" target="_blank" class="mini-social">
+      Facebook
+    </a>
+
+  </div>
+</section>
+
+<style>
+  .mini-social {
+    padding: 12px 24px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    text-decoration: none;
+    color: #ffffffc9;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .mini-social:hover {
+    border-color: #ff3ea5;
+    color: #ff3ea5;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,62,165,0.15);
+  }
+</style>
+
+
+</style>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 Flowi.cod — Crafted with care
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(link=>{
+    link.addEventListener("click", e=>{
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute("href"));
+      if(target) target.scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  // Buttons
+  document.getElementById("startBtn").onclick = () => {
+    document.querySelector("#services").scrollIntoView({behavior:"smooth"});
+  };
+
+  document.getElementById("featuresBtn").onclick = () => {
+    document.querySelector("#work").scrollIntoView({behavior:"smooth"});
+  };
+
+  // Contact submit - replaced alert with EmailJS send (uses your provided IDs)
+  document.getElementById("contactForm").onsubmit = function(e) {
+    e.preventDefault();
+
+    var statusEl = document.getElementById("formStatus");
+    statusEl.style.color = "";
+    statusEl.textContent = "Sending...";
+
+    // Prepare template params to match your EmailJS template variables
+    var templateParams = {
+      user_name: document.getElementById("user_name").value,
+      user_email: document.getElementById("user_email").value,
+      message: document.getElementById("message").value
+    };
+
+    // send using your service ID, template ID, and public key already initialized
+    emailjs.send("flowi_public_key", "template_4anoyva", templateParams)
+      .then(function(response) {
+        statusEl.style.color = "#4ade80";
+        statusEl.textContent = "Message sent successfully!";
+        document.getElementById("contactForm").reset();
+      }, function(error) {
+        statusEl.style.color = "#f87171";
+        statusEl.textContent = "Failed to send message. Please try again.";
+        console.error("EmailJS error:", error);
+      });
+  };
+</script>
+
+</body>
+</html>
